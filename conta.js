@@ -32,7 +32,7 @@ const conta = $('#conta'), fa = $('#fa'), cmsg = $('#cmsg');
    trocar senha) trazem a cliente de volta: a própria página. */
 const voltar = location.origin + location.pathname;
 const TITULOS = { entrar: ['Entrar', 'Entrar'], cadastro: ['Criar conta', 'Cadastrar'], recuperar: ['Recuperar senha', 'Enviar link'], nova: ['Criar nova senha', 'Salvar senha'] };
-let user = null, modo = 'entrar', aba = 'dados';
+let user = null, modo = 'entrar', abaConta = 'dados';
 const linkComErro = location.hash.includes('error_description');
 
 /* Mostra a tela certa: formulário de login OU área da cliente */
@@ -45,10 +45,10 @@ function tela() {
     $('#unome').textContent = user.user_metadata.nome || '';
     $('#uemail').textContent = user.email;
     ['dados', 'cartao'].forEach(a => {
-      $('#p-' + a).hidden = a != aba;
-      $(`[data-aba=${a}]`).setAttribute('aria-pressed', a == aba);
+      $('#p-' + a).hidden = a != abaConta;
+      $(`[data-aba=${a}]`).setAttribute('aria-pressed', a == abaConta);
     });
-    if (aba == 'cartao') cartao();
+    if (abaConta == 'cartao') cartao();
     return;
   }
   $('#cok').textContent = TITULOS[modo][1];
@@ -157,12 +157,12 @@ $('#admin-resgatar').onclick = () =>
 
 /* ===== navegação da conta ===== */
 $$('[data-conta]').forEach(b => b.onclick = e => {
-  e.preventDefault(); aba = b.dataset.conta; cmsg.textContent = '';
+  e.preventDefault(); abaConta = b.dataset.conta; cmsg.textContent = '';
   if (!sb && !user) cmsg.textContent = 'O login ainda não foi configurado.';
   tela(); conta.showModal();
 });
 $$('[data-ir]').forEach(b => b.onclick = () => { modo = b.dataset.ir; cmsg.textContent = ''; tela(); });
-$$('[data-aba]').forEach(b => b.onclick = () => { aba = b.dataset.aba; tela(); });
+$$('[data-aba]').forEach(b => b.onclick = () => { abaConta = b.dataset.aba; tela(); });
 $('#sair').onclick = async () => {
   if (!sb) return;
   const { error } = await sb.auth.signOut({ scope: 'local' });
