@@ -129,15 +129,15 @@ app — sem baixar nada de loja. O cartão fidelidade fica sempre à mão!
 2. Toque no menu **⋮** (três pontinhos) e depois em **Instalar app**
    (ou **Adicionar à tela inicial**).
 3. Confirme em **Instalar**. Pronto: o ícone aparece na tela inicial.
-   No site também pode aparecer um botão **"📲 Instalar app do salão"** —
-   é só tocar nele.
+   No site também aparece um aviso de instalação — no Android, com o
+   botão **"📲 Instalar app do salão"**; é só tocar nele.
 
 **No iPhone (Safari):**
 
 1. Abra o site no Safari.
 2. Toque no botão **Compartilhar** (o quadradinho com a seta para cima).
 3. Role e toque em **Adicionar à Tela de Início** e confirme em
-   **Adicionar**.
+   **Adicionar**. (O aviso que aparece no site ensina esse caminho.)
 
 Por trás, quem faz isso funcionar são dois arquivos: o
 `manifest.webmanifest` (nome, cores e ícones do app) e o `sw.js`

@@ -10,9 +10,9 @@
      estarem sempre atualizados e seguros.
 
    Quando você mudar o site e quiser que todo mundo receba a
-   versão nova, troque o número da versão abaixo (v1 -> v2).
+   versão nova, troque o número da versão abaixo (v2 -> v3).
    ============================================================ */
-const CACHE = 'beleza-da-terra-v1';
+const CACHE = 'beleza-da-terra-v2';
 
 /* Arquivos essenciais do site (o "app shell").
    Caminhos relativos (sem barra no começo) para funcionar

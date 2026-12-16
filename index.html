@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beleza da Terra | Andréia Pereira</title>
-<meta name="description" content="Salão Beleza da Terra, de Andréia Pereira: cabelo, unhas, sobrancelhas e maquiagem em Campo Grande.">
+<meta name="description" content="Salão Beleza da Terra: cabelo, unhas, sobrancelhas e maquiagem em Campo Grande.">
 <link rel="icon" href="fotos/logo.png">
 <!-- App instalável (PWA): manifesto, cor da barra e ícone do iPhone -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,81 +14,81 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Beleza da Terra">
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Montserrat:wght@300;400;600&family=Playfair+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Montserrat:wght@400;600&family=Playfair+Display&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header id="top">
-  <a class="logo" href="#hero"><img src="fotos/logo.png" alt="Logo Beleza da Terra">Beleza da Terra</a>
-  <nav><a href="#sobre">O salão</a><a href="#servicos">Serviços</a><a href="#trabalhos">Trabalhos</a><a href="#contato">Contato</a><a href="#" data-conta="cartao">Meu Cartão de Fidelidade</a></nav>
-  <div class="acoes"><button class="btn out so-cartao" data-conta="cartao">Meu cartão</button><button class="btn out" id="bconta" data-conta="dados">Entrar</button><button class="btn top-ag" data-ag>Agendar</button></div>
+
+
+<!-- Topo simples: logo + nome e só dois botões -->
+<header>
+  <a class="logo" href="#topo"><img src="fotos/logo.png" alt="Logo Beleza da Terra">Beleza da Terra</a>
+  <div class="acoes">
+    <button class="btn out" data-conta="cartao">Meu cartão</button>
+    <button class="btn out" id="bconta" data-conta="dados">Entrar</button>
+  </div>
 </header>
 
-<section class="hero" id="hero">
-  <div class="hbg"></div>
-  <div class="hc">
-    <p class="slogan">Cuidado que floresce em você</p>
-    <h1>Seu momento de cuidado começa aqui.</h1>
-    <p>Um espaço acolhedor onde beleza, natureza e bem-estar se encontram.</p>
-    <div class="row"><button class="btn" data-ag>Agendar horário</button><a class="btn ghost" href="#servicos">Ver serviços</a></div>
-  </div>
-</section>
+<main id="topo">
 
-<section class="intro rv" id="sobre">
-  <h2>Mais que beleza, uma experiência.</h2>
-  <p>No Beleza da Terra, acreditamos que cada pessoa merece um momento para si. Toque em uma categoria para ver serviços e valores.</p>
-</section>
-<div class="sobre-fotos">
-  <figure class="rv"><img src="fotos/fachada.webp" alt="Fachada do salão" loading="lazy"><figcaption>Nosso salão, de portas abertas para você.</figcaption></figure>
-  <figure class="rv"><img src="fotos/andreia.webp" alt="Andréia Pereira com uma cliente" loading="lazy"><figcaption>Andréia Pereira e o cuidado com cada cliente.</figcaption></figure>
-</div>
+  <!-- Hero compacto: foto, nome, frase curta e os dois botões principais -->
+  <section class="hero">
+    <img class="hero-foto" src="fotos/luzes-longo.jpg" alt="Cabelo longo com luzes, trabalho do Beleza da Terra">
+    <div class="hero-texto">
+      <p class="slogan">Cuidado que floresce em você</p>
+      <h1>Beleza da Terra</h1>
+      <p class="hero-sub">Cabelo, unhas, sobrancelhas e maquiagem em Campo Grande.</p>
+      <div class="hero-botoes">
+        <a class="btn grande" href="https://wa.me/5567996827129?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20no%20Beleza%20da%20Terra." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+        <button class="btn grande claro" data-conta="cartao">Meu cartão fidelidade</button>
+      </div>
+    </div>
+  </section>
 
-<section class="services" id="servicos"></section>
-<section class="quote rv"><h2>Floresça no seu próprio tempo.</h2></section>
+  <!-- Serviços resumidos: abas por categoria, lista enxuta nome + preço.
+       A descrição de cada serviço só aparece ao tocar nele (script.js). -->
+  <section class="bloco" id="servicos">
+    <h2>Serviços e preços</h2>
+    <div class="abas" id="abas" role="tablist" aria-label="Categorias de serviços"></div>
+    <div id="lista-servicos"></div>
+    <p class="dica">Toque em um serviço para ver a descrição e agendar.</p>
+  </section>
 
-<section class="galeria" id="trabalhos">
-  <h2>Nossos trabalhos</h2>
-  <p>Cabelos, unhas, maquiagem e produções para dias especiais.</p>
-  <div class="chips" id="chips"></div>
-  <div class="grade" id="galeria"></div>
-</section>
+  <!-- Galeria enxuta: 6 fotos de início, o restante no botão "Ver mais" -->
+  <section class="bloco" id="trabalhos">
+    <h2>Nossos trabalhos</h2>
+    <div class="grade" id="galeria"></div>
+    <button class="btn out centro" id="ver-mais">Ver mais trabalhos</button>
+  </section>
 
-<footer id="contato">
-  <h2>Beleza da Terra</h2>
-  <p>Andréia Pereira</p>
-  <p><img class="ico" src="fotos/ic-local.jpg" alt="">Rua Júpiter, 1070, Campo Grande, MS · <a href="https://www.google.com/maps/search/?api=1&query=Rua+J%C3%BApiter+1070+Campo+Grande+MS" target="_blank" rel="noopener">Como chegar</a></p>
-  <p>WhatsApp: (67) 99682-7129</p>
+  <!-- Sobre em poucas linhas, com foto -->
+  <section class="bloco sobre" id="sobre">
+    <img src="fotos/andreia.webp" alt="Andréia Pereira com uma cliente" loading="lazy">
+    <div>
+      <h2>O salão</h2>
+      <p>O Beleza da Terra é o salão da Andréia Pereira: um espaço acolhedor para cuidar do cabelo, das unhas e da maquiagem, no seu tempo.</p>
+      <p>A cada atendimento você ganha 1 carimbo no cartão fidelidade. Complete 6 e ganhe um prêmio especial.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- Rodapé curto: só o essencial -->
+<footer>
+  <p><strong>Beleza da Terra</strong> · Andréia Pereira</p>
+  <p>Rua Júpiter, 1070, Campo Grande/MS ·
+    <a href="https://www.google.com/maps/search/?api=1&query=Rua+J%C3%BApiter+1070+Campo+Grande+MS" target="_blank" rel="noopener">Como chegar</a></p>
+  <p>Segunda a sábado · fechado aos domingos</p>
   <p>Instagram: <a href="https://www.instagram.com/belezadaterra.andreia/" target="_blank" rel="noopener">@belezadaterra.andreia</a></p>
-  <p>© 2026 Beleza da Terra</p>
 </footer>
 
-<button class="fab btn" data-ag>Agendar horário</button>
-
-<dialog id="sv">
-  <div class="top">
-    <h2 id="svt"></h2><button class="x" aria-label="Fechar" data-fecha>×</button>
-    <input id="busca" type="search" placeholder="Buscar serviço…" aria-label="Buscar serviço">
-    <div class="tabs" id="tabs"></div>
-  </div>
-  <div class="list" id="list"></div>
-</dialog>
-
-<dialog id="ag" class="ag">
-  <form id="fm" novalidate>
-    <button class="x" type="button" aria-label="Fechar" data-fecha>×</button>
-    <h2>Agende seu horário</h2>
-    <p class="sub">Escolha o que deseja e o melhor dia. Ao confirmar, abrimos o WhatsApp com a mensagem pronta.</p>
-    <label>Serviço<select id="fs" required></select></label>
-    <label>Dia<input id="fd" type="date" required></label>
-    <fieldset><legend>Horário</legend><div class="slots" id="slots"><span class="sub">Escolha um dia para ver os horários.</span></div></fieldset>
-    <label>Seu nome<input id="fn" type="text" autocomplete="name" placeholder="Como podemos te chamar?" required></label>
-    <p class="resumo" id="rs" aria-live="polite"></p>
-    <p class="erro" id="er" role="alert"></p>
-    <button class="btn" type="submit">Enviar pelo WhatsApp</button>
-  </form>
-</dialog>
-
-<dialog id="lb" class="lb"><button class="x" aria-label="Fechar" data-fecha>×</button><button class="nv p" aria-label="Anterior">‹</button><figure><img id="li" alt=""><figcaption id="lc"></figcaption></figure><button class="nv n" aria-label="Próxima">›</button></dialog>
+<!-- Aviso discreto de instalação do app (iPhone e Android), dispensável.
+     O texto muda conforme o aparelho; ver script.js. -->
+<div class="instalar" id="aviso-instalar" hidden>
+  <p id="texto-instalar"></p>
+  <button class="btn" id="btn-instalar" hidden>📲 Instalar app do salão</button>
+  <button class="fechar" id="fechar-instalar" aria-label="Dispensar aviso de instalação">×</button>
+</div>
 
 <dialog id="conta" class="ag" aria-labelledby="ct">
   <button class="x" type="button" aria-label="Fechar" data-fecha>×</button>
@@ -125,35 +125,12 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script src="script.js"></script>
 <script src="conta.js"></script>
-
-<!-- Botão discreto de instalar o app (só aparece se o navegador oferecer) -->
-<button id="instalar" class="btn instalar" hidden>📲 Instalar app do salão</button>
 <script>
 /* Registra o service worker (sw.js), que guarda o site no celular.
    Se o navegador não suportar ou der erro, o site funciona normal. */
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
-
-/* Convite de instalação: o navegador avisa quando dá para instalar
-   (beforeinstallprompt). Aí mostramos o botão; se a pessoa dispensar,
-   não mostramos de novo (fica guardado no localStorage). */
-let conviteInstalar = null;
-const btnInstalar = document.getElementById('instalar');
-window.addEventListener('beforeinstallprompt', evento => {
-  evento.preventDefault();
-  conviteInstalar = evento;
-  if (!localStorage.getItem('instalar-dispensado')) btnInstalar.hidden = false;
-});
-btnInstalar.onclick = async () => {
-  btnInstalar.hidden = true;
-  if (!conviteInstalar) return;
-  conviteInstalar.prompt();
-  const { outcome } = await conviteInstalar.userChoice;
-  if (outcome !== 'accepted') localStorage.setItem('instalar-dispensado', '1');
-  conviteInstalar = null;
-};
-window.addEventListener('appinstalled', () => { btnInstalar.hidden = true; });
 </script>
 </body>
 </html>
