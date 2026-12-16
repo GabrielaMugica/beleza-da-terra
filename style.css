@@ -136,3 +136,8 @@ dialog::backdrop{background:rgba(30,20,12,.7);backdrop-filter:blur(4px)}
 #admin{display:grid;gap:12px;padding:16px;border:1px dashed var(--ar);border-radius:20px;background:var(--card)}
 #admin h3{font-size:18px}
 #admin label{display:grid;gap:6px;font-size:13px;font-weight:600}
+
+/* botão do cartão no topo: só aparece quando o menu some (celular/tablet) */
+.so-cartao{display:none}
+@media(max-width:1100px){.so-cartao{display:inline-block}}
+@media(max-width:560px){.acoes{display:flex;gap:8px}.acoes .btn{padding:11px 16px}}
