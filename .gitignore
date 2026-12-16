@@ -1,0 +1,24 @@
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+
+# Editor (VS Code)
+.vscode/
+
+# Segredos — nunca subir chaves privadas para o GitHub
+.env
+.env.*
+*.key
+
+# Dependências e caches (caso o projeto cresça)
+node_modules/
+__pycache__/
+
+
+
+
+
+
+
+
+
