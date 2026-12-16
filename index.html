@@ -6,6 +6,14 @@
 <title>Beleza da Terra | Andréia Pereira</title>
 <meta name="description" content="Salão Beleza da Terra, de Andréia Pereira: cabelo, unhas, sobrancelhas e maquiagem em Campo Grande.">
 <link rel="icon" href="fotos/logo.png">
+<!-- App instalável (PWA): manifesto, cor da barra e ícone do iPhone -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#8B3E24">
+<link rel="apple-touch-icon" href="fotos/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Beleza da Terra">
 <link href="https://fonts.googleapis.com/css2?family=Allura&family=Montserrat:wght@300;400;600&family=Playfair+Display&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -117,5 +125,35 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script src="script.js"></script>
 <script src="conta.js"></script>
+
+<!-- Botão discreto de instalar o app (só aparece se o navegador oferecer) -->
+<button id="instalar" class="btn instalar" hidden>📲 Instalar app do salão</button>
+<script>
+/* Registra o service worker (sw.js), que guarda o site no celular.
+   Se o navegador não suportar ou der erro, o site funciona normal. */
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+/* Convite de instalação: o navegador avisa quando dá para instalar
+   (beforeinstallprompt). Aí mostramos o botão; se a pessoa dispensar,
+   não mostramos de novo (fica guardado no localStorage). */
+let conviteInstalar = null;
+const btnInstalar = document.getElementById('instalar');
+window.addEventListener('beforeinstallprompt', evento => {
+  evento.preventDefault();
+  conviteInstalar = evento;
+  if (!localStorage.getItem('instalar-dispensado')) btnInstalar.hidden = false;
+});
+btnInstalar.onclick = async () => {
+  btnInstalar.hidden = true;
+  if (!conviteInstalar) return;
+  conviteInstalar.prompt();
+  const { outcome } = await conviteInstalar.userChoice;
+  if (outcome !== 'accepted') localStorage.setItem('instalar-dispensado', '1');
+  conviteInstalar = null;
+};
+window.addEventListener('appinstalled', () => { btnInstalar.hidden = true; });
+</script>
 </body>
 </html>

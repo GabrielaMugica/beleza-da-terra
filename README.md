@@ -117,6 +117,34 @@ Também dá para adicionar um carimbo direto pelo painel do Supabase
 (**Table Editor → visitas → Insert row**, escolhendo a cliente), mas a
 Área da equipe do site é bem mais simples no dia a dia.
 
+## 📲 App instalável (PWA)
+
+O site também funciona como **aplicativo instalável**: a cliente coloca o
+ícone do salão na tela inicial do celular e abre em tela cheia, igual a um
+app — sem baixar nada de loja. O cartão fidelidade fica sempre à mão!
+
+**No Android (Chrome):**
+
+1. Abra o site no Chrome.
+2. Toque no menu **⋮** (três pontinhos) e depois em **Instalar app**
+   (ou **Adicionar à tela inicial**).
+3. Confirme em **Instalar**. Pronto: o ícone aparece na tela inicial.
+   No site também pode aparecer um botão **"📲 Instalar app do salão"** —
+   é só tocar nele.
+
+**No iPhone (Safari):**
+
+1. Abra o site no Safari.
+2. Toque no botão **Compartilhar** (o quadradinho com a seta para cima).
+3. Role e toque em **Adicionar à Tela de Início** e confirme em
+   **Adicionar**.
+
+Por trás, quem faz isso funcionar são dois arquivos: o
+`manifest.webmanifest` (nome, cores e ícones do app) e o `sw.js`
+(service worker, que guarda uma cópia do site no celular para abrir
+rápido e funcionar offline na parte visual — login e cartão sempre
+buscam os dados atualizados na internet).
+
 ## 🚀 Próximos passos (ideias)
 
 - [ ] Publicar o site (GitHub Pages ou similar)
