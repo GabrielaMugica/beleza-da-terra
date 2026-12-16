@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beleza da Terra | Andréia Pereira</title>
+<meta name="description" content="Salão Beleza da Terra, de Andréia Pereira: cabelo, unhas, sobrancelhas e maquiagem em Campo Grande.">
+<link rel="icon" href="fotos/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Montserrat:wght@300;400;600&family=Playfair+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <a class="logo" href="#hero"><img src="fotos/logo.png" alt="Logo Beleza da Terra">Beleza da Terra</a>
+  <nav><a href="#sobre">O salão</a><a href="#servicos">Serviços</a><a href="#trabalhos">Trabalhos</a><a href="#contato">Contato</a><a href="#" data-conta="cartao">Meu Cartão de Fidelidade</a></nav>
+  <div class="acoes"><button class="btn out" id="bconta" data-conta="dados">Entrar</button><button class="btn top-ag" data-ag>Agendar</button></div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hbg"></div>
+  <div class="hc">
+    <p class="slogan">Cuidado que floresce em você</p>
+    <h1>Seu momento de cuidado começa aqui.</h1>
+    <p>Um espaço acolhedor onde beleza, natureza e bem-estar se encontram.</p>
+    <div class="row"><button class="btn" data-ag>Agendar horário</button><a class="btn ghost" href="#servicos">Ver serviços</a></div>
+  </div>
+</section>
+
+<section class="intro rv" id="sobre">
+  <h2>Mais que beleza, uma experiência.</h2>
+  <p>No Beleza da Terra, acreditamos que cada pessoa merece um momento para si. Toque em uma categoria para ver serviços e valores.</p>
+</section>
+<div class="sobre-fotos">
+  <figure class="rv"><img src="fotos/fachada.webp" alt="Fachada do salão" loading="lazy"><figcaption>Nosso salão, de portas abertas para você.</figcaption></figure>
+  <figure class="rv"><img src="fotos/andreia.webp" alt="Andréia Pereira com uma cliente" loading="lazy"><figcaption>Andréia Pereira e o cuidado com cada cliente.</figcaption></figure>
+</div>
+
+<section class="services" id="servicos"></section>
+<section class="quote rv"><h2>Floresça no seu próprio tempo.</h2></section>
+
+<section class="galeria" id="trabalhos">
+  <h2>Nossos trabalhos</h2>
+  <p>Cabelos, unhas, maquiagem e produções para dias especiais.</p>
+  <div class="chips" id="chips"></div>
+  <div class="grade" id="galeria"></div>
+</section>
+
+<footer id="contato">
+  <h2>Beleza da Terra</h2>
+  <p>Andréia Pereira</p>
+  <p><img class="ico" src="fotos/ic-local.jpg" alt="">Rua Júpiter, 1070, Campo Grande, MS · <a href="https://www.google.com/maps/search/?api=1&query=Rua+J%C3%BApiter+1070+Campo+Grande+MS" target="_blank" rel="noopener">Como chegar</a></p>
+  <p>WhatsApp: (67) 99682-7129</p>
+  <p>Instagram: <a href="https://www.instagram.com/belezadaterra.andreia/" target="_blank" rel="noopener">@belezadaterra.andreia</a></p>
+  <p>© 2026 Beleza da Terra</p>
+</footer>
+
+<button class="fab btn" data-ag>Agendar horário</button>
+
+<dialog id="sv">
+  <div class="top">
+    <h2 id="svt"></h2><button class="x" aria-label="Fechar" data-fecha>×</button>
+    <input id="busca" type="search" placeholder="Buscar serviço…" aria-label="Buscar serviço">
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <div class="list" id="list"></div>
+</dialog>
+
+<dialog id="ag" class="ag">
+  <form id="fm" novalidate>
+    <button class="x" type="button" aria-label="Fechar" data-fecha>×</button>
+    <h2>Agende seu horário</h2>
+    <p class="sub">Escolha o que deseja e o melhor dia. Ao confirmar, abrimos o WhatsApp com a mensagem pronta.</p>
+    <label>Serviço<select id="fs" required></select></label>
+    <label>Dia<input id="fd" type="date" required></label>
+    <fieldset><legend>Horário</legend><div class="slots" id="slots"><span class="sub">Escolha um dia para ver os horários.</span></div></fieldset>
+    <label>Seu nome<input id="fn" type="text" autocomplete="name" placeholder="Como podemos te chamar?" required></label>
+    <p class="resumo" id="rs" aria-live="polite"></p>
+    <p class="erro" id="er" role="alert"></p>
+    <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+  </form>
+</dialog>
+
+<dialog id="lb" class="lb"><button class="x" aria-label="Fechar" data-fecha>×</button><button class="nv p" aria-label="Anterior">‹</button><figure><img id="li" alt=""><figcaption id="lc"></figcaption></figure><button class="nv n" aria-label="Próxima">›</button></dialog>
+
+<dialog id="conta" class="ag" aria-labelledby="ct">
+  <button class="x" type="button" aria-label="Fechar" data-fecha>×</button>
+  <h2 id="ct">Entrar</h2>
+  <p class="erro" id="cmsg" role="alert"></p>
+  <form id="fa">
+    <label data-m="cadastro">Nome<input name="nome" autocomplete="name" required></label>
+    <label data-m="entrar cadastro recuperar">E-mail<input name="email" type="email" autocomplete="email" required></label>
+    <label data-m="entrar cadastro nova">Senha<input name="senha" type="password" minlength="6" required></label>
+    <button class="btn" id="cok">Entrar</button>
+    <p class="links"><button type="button" data-ir="cadastro">Criar conta</button><button type="button" data-ir="recuperar">Esqueci minha senha</button><button type="button" data-ir="entrar">Já tenho conta</button></p>
+  </form>
+  <div id="area" hidden>
+    <div class="tabs"><button data-aba="dados">Minha área</button><button data-aba="cartao">Meu Cartão de Fidelidade</button></div>
+    <section id="p-dados"><p>Nome: <strong id="unome"></strong></p><p>E-mail: <strong id="uemail"></strong></p><button class="btn out" id="sair">Sair da conta</button></section>
+    <section id="p-cartao">
+      <p class="sub" id="cinfo" aria-live="polite"></p>
+      <ol class="tickets" id="tickets"></ol>
+      <p class="sub">A cada atendimento no salão, você ganha 1 carimbo. Complete os 6 carimbos e ganhe um prêmio especial — pergunte no salão. O carimbo é adicionado pela equipe do Beleza da Terra, é só mostrar esta tela no atendimento.</p>
+      <!-- Área da equipe: só aparece para e-mails cadastrados como administradores no Supabase -->
+      <div id="admin" hidden>
+        <h3>Área da equipe</h3>
+        <label>E-mail da cliente<input id="admin-email" type="email" placeholder="cliente@email.com"></label>
+        <div class="row">
+          <button class="btn" id="admin-add" type="button">Adicionar carimbo de hoje</button>
+          <button class="btn out" id="admin-resgatar" type="button">Resgatar prêmio (6 carimbos)</button>
+        </div>
+        <p class="sub" id="admin-msg" aria-live="polite"></p>
+      </div>
+    </section>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="script.js"></script>
+<script src="conta.js"></script>
+</body>
+</html>
