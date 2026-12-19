@@ -87,13 +87,30 @@
   <p>Instagram: <a href="https://www.instagram.com/belezadaterra.andreia/" target="_blank" rel="noopener">@belezadaterra.andreia</a></p>
 </footer>
 
-<!-- Aviso discreto de instalação do app (iPhone e Android), dispensável.
-     O texto muda conforme o aparelho; ver script.js. -->
+<!-- Botão de instalar o app: aparece sempre que a cliente abre o
+     link e ainda não instalou. Some sozinho quando o site já está
+     aberto como aplicativo instalado. O × só recolhe a faixa para
+     um botãozinho por alguns dias — nunca esconde para sempre.
+     O comportamento muda conforme o aparelho; ver script.js. -->
 <div class="instalar" id="aviso-instalar" hidden>
-  <p id="texto-instalar"></p>
-  <button class="btn" id="btn-instalar" hidden>📲 Instalar app do salão</button>
-  <button class="fechar" id="fechar-instalar" aria-label="Dispensar aviso de instalação">×</button>
+  <img src="fotos/icon-192.png" alt="" width="44" height="44">
+  <p><strong>Instalar aplicativo</strong><span>Grátis, sem loja de aplicativos</span></p>
+  <button class="btn instalar-btn" id="btn-instalar" type="button">Instalar</button>
+  <button class="fechar" id="fechar-instalar" type="button" aria-label="Recolher aviso de instalação">×</button>
 </div>
+<button class="instalar-mini" id="btn-instalar-mini" type="button" hidden>📲 Instalar app</button>
+
+<!-- Passo a passo de instalação (iPhone e Android sem oferta
+     automática). O conteúdo é montado pelo script.js. -->
+<dialog id="instalar-modal" class="instalar-modal" aria-labelledby="instalar-titulo">
+  <button class="x" type="button" aria-label="Fechar" data-fecha>×</button>
+  <img src="fotos/icon-192.png" alt="" width="64" height="64">
+  <h2 id="instalar-titulo">Instalar o app Beleza da Terra</h2>
+  <p class="sub">É grátis e não precisa baixar pela loja de aplicativos. Leva menos de um minuto:</p>
+  <ol class="passos-instalar" id="passos-instalar"></ol>
+  <button class="btn grande" id="copiar-link" type="button" hidden>Copiar link do app</button>
+  <p class="sub" id="copiar-msg" aria-live="polite"></p>
+</dialog>
 
 <dialog id="conta" class="ag" aria-labelledby="ct">
   <button class="x" type="button" aria-label="Fechar" data-fecha>×</button>

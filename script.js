@@ -148,53 +148,122 @@ $('#ver-mais').onclick = () => { galeriaCompleta = !galeriaCompleta; mostrarGale
 $$('[data-fecha]').forEach(b => b.onclick = () => b.closest('dialog').close());
 $$('dialog').forEach(dl => dl.addEventListener('click', e => { if (e.target == dl) dl.close(); }));
 
-/* ===== aviso de instalação do app (um caminho por aparelho) =====
-   Android/Chrome: quando o navegador oferece a instalação
-   (beforeinstallprompt), mostramos o aviso com o botão
-   "Instalar app do salão"; sem a oferta, ensinamos o caminho
-   do menu ⋮. iPhone: a Apple não deixa o site oferecer, então
-   ensinamos o caminho do Safari. Se a pessoa dispensar, não
-   mostramos de novo (localStorage). Se já estiver com o app
-   instalado (tela cheia), o aviso nem aparece. */
-(function avisoInstalar() {
-  const aviso = $('#aviso-instalar'), btn = $('#btn-instalar'), texto = $('#texto-instalar');
-  const jaInstalado = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  if (jaInstalado || localStorage.getItem('instalar-dispensado')) return;
+/* ===== botão de instalar o app (sempre visível até instalar) =====
+   Limitação real dos navegadores: nenhum site pode abrir a janela
+   de instalação sozinho, sem a pessoa tocar em algo. Então o máximo
+   possível — e o que fazemos — é deixar o botão "Instalar" sempre
+   na tela para quem ainda não instalou:
+   * Android/Chrome: se o navegador oferecer a instalação
+     (beforeinstallprompt), tocar no botão abre a janela oficial.
+     Se ainda não oferecer, mostramos o caminho do menu ⋮.
+   * iPhone: a Apple não oferece instalação pelo site; tocar no
+     botão abre o passo a passo do Safari (Compartilhar →
+     Adicionar à Tela de Início). Fora do Safari, orientamos abrir
+     o link no Safari (com botão de copiar o link).
+   * Já instalado (site aberto como app, tela cheia): some tudo.
+   * O × só recolhe a faixa para um botãozinho por 3 dias; depois
+     a faixa volta. Nunca some para sempre. */
+(function botaoInstalar() {
+  const faixa = $('#aviso-instalar'), btn = $('#btn-instalar'), mini = $('#btn-instalar-mini');
+  const modal = $('#instalar-modal'), passos = $('#passos-instalar');
+  const btnCopiar = $('#copiar-link'), msgCopiar = $('#copiar-msg');
+  const recolhidoAte = +localStorage.getItem('instalar-recolhido-ate') || 0;
+  localStorage.removeItem('instalar-dispensado'); // aviso antigo escondia para sempre; não mais
 
-  const ehIPhone = /iPhone|iPad|iPod/.test(navigator.userAgent);
-  const ehAndroid = /Android/.test(navigator.userAgent);
-  let convite = null;
+  const jaInstalado = () =>
+    matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
-  const dispensar = () => { aviso.hidden = true; localStorage.setItem('instalar-dispensado', '1'); };
-  $('#fechar-instalar').onclick = dispensar;
-  addEventListener('appinstalled', () => { aviso.hidden = true; });
-
-  if (ehIPhone) {
-    texto.innerHTML = '📲 <strong>Tenha o app do salão no iPhone:</strong> no Safari, toque em <strong>Compartilhar</strong> (quadradinho com seta) e depois em <strong>Adicionar à Tela de Início</strong>.';
-    aviso.hidden = false;
-    return;
+  function mostrar() {
+    if (jaInstalado()) { faixa.hidden = true; mini.hidden = true; return; }
+    const recolhido = Date.now() < recolhidoAte;
+    faixa.hidden = recolhido;
+    mini.hidden = !recolhido;
   }
-  if (!ehAndroid) return; // no computador, sem aviso
+  mostrar();
+  addEventListener('appinstalled', mostrar);
+  matchMedia('(display-mode: standalone)').addEventListener?.('change', mostrar);
 
-  texto.innerHTML = '📲 <strong>Tenha o app do salão no celular:</strong> no Chrome, toque no menu <strong>⋮</strong> e depois em <strong>Instalar app</strong> (ou Adicionar à tela inicial).';
-  aviso.hidden = false;
+  $('#fechar-instalar').onclick = () => {
+    localStorage.setItem('instalar-recolhido-ate', String(Date.now() + 3 * 24 * 60 * 60 * 1000));
+    faixa.hidden = true;
+    mini.hidden = false;
+  };
 
-  /* Se o Chrome oferecer a instalação, o botão aparece e
-     instala com um toque, sem precisar do menu. */
+  /* quem é o aparelho/navegador */
+  const ua = navigator.userAgent;
+  const ehIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const ehAndroid = /Android/.test(ua);
+  const ehSafariIOS = ehIOS && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  const dentroDeApp = /Instagram|FBAN|FBAV|Line\/|Twitter/.test(ua); // navegador interno de rede social
+
+  let convite = null;
   addEventListener('beforeinstallprompt', evento => {
     evento.preventDefault();
     convite = evento;
-    texto.innerHTML = '📲 <strong>Tenha o app do salão no celular:</strong> cartão fidelidade sempre à mão, sem baixar nada de loja.';
-    btn.hidden = false;
-    aviso.hidden = false;
+    mostrar();
   });
-  btn.onclick = async () => {
-    if (!convite) return;
-    convite.prompt();
-    const { outcome } = await convite.userChoice;
-    convite = null;
-    if (outcome === 'accepted') aviso.hidden = true; else dispensar();
+
+  function abrirPassos(lista, mostrarCopiar) {
+    passos.innerHTML = lista.map(p => `<li><span>${p}</span></li>`).join('');
+    btnCopiar.hidden = !mostrarCopiar;
+    msgCopiar.textContent = '';
+    if (typeof modal.showModal === 'function') modal.showModal();
+    else modal.setAttribute('open', '');
+  }
+
+  btnCopiar.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      msgCopiar.textContent = 'Link copiado! Agora abra o Safari e cole o link.';
+    } catch {
+      msgCopiar.textContent = 'Copie este link: ' + location.href;
+    }
   };
+
+  async function instalar() {
+    /* Android/computador com oferta do navegador: janela oficial */
+    if (convite) {
+      convite.prompt();
+      const { outcome } = await convite.userChoice;
+      convite = null;
+      if (outcome === 'accepted') { faixa.hidden = true; mini.hidden = true; }
+      return;
+    }
+    if (ehIOS && !ehSafariIOS) {
+      abrirPassos([
+        'Copie o link do app no botão abaixo.',
+        'Abra o navegador <strong>Safari</strong> (o da bússola azul) e cole o link.',
+        'No Safari, toque em <strong>Compartilhar</strong> (quadradinho com seta para cima).',
+        'Toque em <strong>Adicionar à Tela de Início</strong> e depois em <strong>Adicionar</strong>. Pronto!'
+      ], true);
+    } else if (ehIOS) {
+      abrirPassos([
+        'Toque em <strong>Compartilhar</strong> (quadradinho com seta para cima, embaixo da tela).',
+        'Role um pouquinho e toque em <strong>Adicionar à Tela de Início</strong>.',
+        'Toque em <strong>Adicionar</strong>, no canto de cima. O app aparece na sua tela inicial!'
+      ], false);
+    } else if (ehAndroid && dentroDeApp) {
+      abrirPassos([
+        'Toque no menu <strong>⋮</strong> (ou <strong>...</strong>) no canto da tela.',
+        'Toque em <strong>Abrir no Chrome</strong> (ou "Abrir no navegador").',
+        'Já no Chrome, toque de novo em <strong>Instalar</strong> aqui no site — ou no menu <strong>⋮ → Instalar aplicativo</strong>.'
+      ], true);
+    } else if (ehAndroid) {
+      abrirPassos([
+        'Toque no menu <strong>⋮</strong> do Chrome, no canto de cima da tela.',
+        'Toque em <strong>Instalar aplicativo</strong> (ou <strong>Adicionar à tela inicial</strong>).',
+        'Confirme em <strong>Instalar</strong> (ou <strong>Adicionar</strong>). O app aparece na sua tela inicial!'
+      ], false);
+    } else {
+      abrirPassos([
+        'No Chrome ou Edge, clique no ícone de <strong>instalar</strong> na barra de endereço (um monitorzinho com seta), ou abra o menu <strong>⋮</strong>.',
+        'Clique em <strong>Instalar Beleza da Terra</strong> (ou "Salvar e compartilhar → Instalar página como app").',
+        'Confirme em <strong>Instalar</strong>. O app abre numa janela própria!'
+      ], false);
+    }
+  }
+  btn.onclick = instalar;
+  mini.onclick = instalar;
 })();
 
 /* ===== agendamento com vários procedimentos (carrinho) ===== */

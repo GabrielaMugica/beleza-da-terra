@@ -12,7 +12,7 @@
    Quando você mudar o site e quiser que todo mundo receba a
    versão nova, troque o número da versão abaixo (v2 -> v3).
    ============================================================ */
-const CACHE = 'beleza-da-terra-v2';
+const CACHE = 'beleza-da-terra-v3';
 
 /* Arquivos essenciais do site (o "app shell").
    Caminhos relativos (sem barra no começo) para funcionar
