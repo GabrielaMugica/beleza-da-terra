@@ -17,7 +17,7 @@ const SUPABASE_URL = 'https://yclvhzirvgvhcjqnvwnd.supabase.co';      // ex.: ht
 const SUPABASE_KEY = 'sb_publishable_NhLe780zb3GRFleVjIuG5g_MozsAj0d';  // chave pública (publishable ou anon)
 
 /* Quantos carimbos completam o cartão */
-const TOTAL_CARIMBOS = 6;
+const TOTAL_CARIMBOS = 8;
 
 /* Se as chaves ainda não foram preenchidas (ou a biblioteca do
    Supabase não carregou), sb fica null e o site continua abrindo
@@ -146,7 +146,7 @@ async function acaoAdmin(funcao, textoOk) {
 const traduzAdmin = e => ({
   cliente_nao_encontrada: 'Nenhuma cliente cadastrada com esse e-mail. Peça para ela criar a conta no site primeiro.',
   ja_carimbado_hoje: 'Essa cliente já ganhou o carimbo de hoje.',
-  cartao_incompleto: 'Essa cliente ainda não completou os 6 carimbos.',
+  cartao_incompleto: 'Essa cliente ainda não completou os 8 carimbos.',
   sem_permissao: 'Sua conta não tem permissão de equipe.'
 })[e.message] || 'Não foi possível concluir. Tente novamente.';
 

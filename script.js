@@ -100,8 +100,7 @@ function mostrarServicos() {
         </button>
         <div class="detalhe" hidden>
           <p>${s.d}</p>
-          <a class="btn" target="_blank" rel="noopener"
-             href="https://wa.me/${WA}?text=${encodeURIComponent('Olá! Gostaria de agendar: ' + s.n + '. Podemos ver um horário?')}">Agendar este serviço</a>
+          <button class="btn" type="button" data-add="${s.n}|${s.p}">+ Adicionar ao agendamento</button>
         </div>
       </article>`).join('')
   ).join('');
@@ -197,3 +196,34 @@ $$('dialog').forEach(dl => dl.addEventListener('click', e => { if (e.target == d
     if (outcome === 'accepted') aviso.hidden = true; else dispensar();
   };
 })();
+
+/* ===== agendamento com vários procedimentos (carrinho) ===== */
+const selecionados = new Map();
+const valorDe = p => p == 'c' ? 0 : parseInt(p.replace('a',''), 10);
+function atualizarCarrinho() {
+  const barra = $('#carrinho'), itens = [...selecionados.entries()];
+  barra.hidden = itens.length === 0;
+  if (!itens.length) return;
+  const total = itens.reduce((soma, [, p]) => soma + valorDe(p), 0);
+  const temConsulte = itens.some(([, p]) => p == 'c');
+  const temAPartir = itens.some(([, p]) => p[0] == 'a');
+  $('#carrinho-qtd').textContent = itens.length + (itens.length == 1 ? ' procedimento' : ' procedimentos');
+  $('#carrinho-total').textContent = ' · ' + (temAPartir ? 'a partir de ' : '') + 'R$ ' + total + (temConsulte ? ' + item a consultar' : '');
+  const lista = itens.map(([n, p]) => '- ' + n + ' (' + preco(p) + ')').join('\n');
+  const msg = 'Olá! Gostaria de agendar estes procedimentos no Beleza da Terra:\n' + lista +
+    '\nTotal estimado: ' + (temAPartir ? 'a partir de ' : '') + 'R$ ' + total + '. Podemos ver um horário?';
+  $('#carrinho-finalizar').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+}
+$('#lista-servicos').addEventListener('click', e => {
+  const b = e.target.closest('[data-add]');
+  if (!b) return;
+  const [nome, p] = b.dataset.add.split('|');
+  if (selecionados.has(nome)) { selecionados.delete(nome); b.textContent = '+ Adicionar ao agendamento'; }
+  else { selecionados.set(nome, p); b.textContent = '✓ Adicionado (toque para remover)'; }
+  atualizarCarrinho();
+});
+$('#carrinho-limpar').onclick = () => {
+  selecionados.clear();
+  $$('[data-add]').forEach(b => b.textContent = '+ Adicionar ao agendamento');
+  atualizarCarrinho();
+};

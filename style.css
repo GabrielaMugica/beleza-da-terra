@@ -139,3 +139,7 @@ dialog input{padding:12px 16px;border-radius:999px;border:1px solid var(--ar);ba
 
 /* botão dentro do aviso de instalação */
 .instalar .btn{margin-top:10px}
+
+.carrinho{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:flex;gap:8px;align-items:center;background:#fffaf3;border:2px solid #8B3E24;border-radius:16px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.carrinho[hidden]{display:none}
+.carrinho-info{flex:1;font-size:.95rem}
