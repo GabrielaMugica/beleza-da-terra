@@ -27,7 +27,7 @@ Reconstrução capilar|180|Repõe massa em fios fragilizados.
 Cauterização|a180|Sela a fibra com calor para mais resistência.
 Cronograma capilar|350|Plano de hidratação, nutrição e reconstrução.`,
 "Química e coloração":`Coloração completa|a180|Cor nova da raiz às pontas.
-Gloss|a180|Brilho intenso e cor renovada.
+Gloss Express|a180|Tampa os fios brancos e devolve brilho e cor.
 Retoque de raiz|170|Cobre o crescimento e uniformiza a cor.
 Tonalização|130|Realça e ajusta o tom.
 Matização|130|Neutraliza tons amarelados ou alaranjados.
@@ -90,10 +90,10 @@ function montarAbas() {
 }
 
 const FOTOS_SERVICO = {
-'Corte feminino':'bob-ondas.webp','Corte masculino':'corte-masculino.jpg','Corte infantil':'corte-infantil.jpg','Corte bordado':'bordado.jpg','Escova lisa':'escova-castanho.webp','Escova modelada':'loiro-medio.webp','Babyliss':'luzes-longo.jpg','Penteado simples':'penteado-ruiva.webp','Penteado para noivas':'noiva-prendedor.webp',
-'Coloração completa':'ruivo-longo.webp','Gloss':'loiro-quadro.webp','Tonalização':'tonalizacao.jpg','Matização':'loiro-placa.webp','Luzes loiro':'luzes-longo.jpg','Morena iluminada':'morena-iluminada.webp','Descoloração global':'descoloracao.jpg','Alisamento':'alisamento.jpg','Escova + hidratação':'escova-castanho.webp',
-'Manicure tradicional':'nail-branco.jpg','Pedicure tradicional':'pedicure-tradicional.jpeg','Mão e pé':'mao-e-pe.jpeg','Esmaltação simples':'nail-azul.jpg','Esmaltação em gel':'nail-preto.jpg','Spa dos pés':'spa-dos-pes.jpeg','Acrílico':'nail-nude.jpg','Manicure + pedicure + spa dos pés':'spa-dos-pes.jpeg',
-'Maquiagem social':'maquiagem-social.webp','Soft gel':'soft-gel.jpg','Blindagem':'blindagem.jpg','Gel':'soft-gel.jpg','Maquiagem para noivas':'noiva-sorriso.webp','Cabelo + maquiagem':'cabelo-mais-maquiagem.jpg','Maquiagem para festas':'maquiagem-festa-sil.jpg','Hidratação capilar':'tratamento-brilho.jpg','Nutrição capilar':'tratamento-brilho.jpg','Reconstrução capilar':'tratamento-brilho.jpg','Cauterização':'tratamento-brilho.jpg','Cronograma capilar':'tratamento-brilho.jpg','Retoque de raiz':'retoque-raiz.jpg','Remoção de esmalte em gel':'remocao-gel.jpg','Reposição de unha':'reposicao-unha.jpg','Design de sobrancelhas':'sobrancelha.jpg','Design com pinça':'sobrancelha.jpg','Design com henna':'sobrancelha.jpg','Design de sobrancelhas + henna':'sobrancelha.jpg','Design de sobrancelhas + buço':'sobrancelha.jpg'};
+'Corte feminino':'bob-ondas.webp','Corte masculino':'corte-masculino.jpg','Corte infantil':'corte-infantil.jpg','Corte bordado':'bordado.jpg','Escova lisa':'escova-castanho.webp','Escova modelada':'loiro-medio.webp','Babyliss':'babyliss.jpg','Penteado simples':'penteado-ruiva.webp','Penteado para noivas':'noiva-prendedor.webp',
+'Coloração completa':'ruivo-longo.webp','Gloss Express':'gloss-express.jpg','Tonalização':'tonalizacao.jpg','Matização':'loiro-placa.webp','Luzes loiro':'luzes-longo.jpg','Morena iluminada':'morena-iluminada.webp','Descoloração global':'descoloracao.jpg','Alisamento':'alisamento.jpg','Escova + hidratação':'escova-hidratacao.jpg',
+'Manicure tradicional':'nail-branco.jpg','Pedicure tradicional':'pedicure-tradicional.jpeg','Mão e pé':'mao-e-pe.jpeg','Esmaltação simples':'nail-azul.jpg','Esmaltação em gel':'nail-preto.jpg','Spa dos pés':'spa-dos-pes.jpeg','Acrílico':'nail-nude.jpg','Manicure + pedicure + spa dos pés':'logo-catalogo.jpg',
+'Maquiagem social':'maquiagem-social.webp','Soft gel':'soft-gel.jpg','Blindagem':'blindagem.jpg','Gel':'alongamento-gel.jpg','Maquiagem para noivas':'noiva-sorriso.webp','Cabelo + maquiagem':'cabelo-mais-maquiagem.jpg','Maquiagem para festas':'maquiagem-festa-sil.jpg','Hidratação capilar':'hidratacao.jpg','Nutrição capilar':'nutricao.jpg','Reconstrução capilar':'reconstrucao.jpg','Cauterização':'cauterizacao.jpg','Cronograma capilar':'cronograma.jpg','Retoque de raiz':'retoque-raiz.jpg','Remoção de esmalte em gel':'remocao-gel.jpg','Reposição de unha':'reposicao-unha.jpg','Design de sobrancelhas':'sobrancelha.jpg','Design com pinça':'logo-catalogo.jpg','Design com henna':'logo-catalogo.jpg','Design de sobrancelhas + henna':'logo-catalogo.jpg','Design de sobrancelhas + buço':'logo-catalogo.jpg'};
 function mostrarServicos() {
   const grupos = M[categoriaAtual][1];
   $('#lista-servicos').innerHTML = Object.entries(grupos).map(([grupo, texto]) =>
@@ -137,19 +137,6 @@ $('#lista-servicos').onclick = e => {
   cabecalho.setAttribute('aria-expanded', String(!estavaAberto));
 };
 
-/* ===== galeria enxuta: 6 fotos, restante no "Ver mais" ===== */
-const FOTOS_INICIAIS = 6;
-let galeriaCompleta = false;
-
-function mostrarGaleria() {
-  const fotos = galeriaCompleta ? G : G.slice(0, FOTOS_INICIAIS);
-  $('#galeria').innerHTML = fotos.map(([f, legenda]) =>
-    `<figure><img src="fotos/${f}" alt="${legenda} — Beleza da Terra" loading="lazy"><figcaption>${legenda}</figcaption></figure>`
-  ).join('');
-  $('#ver-mais').textContent = galeriaCompleta ? 'Ver menos trabalhos' : 'Ver mais trabalhos';
-}
-mostrarGaleria();
-$('#ver-mais').onclick = () => { galeriaCompleta = !galeriaCompleta; mostrarGaleria(); };
 
 /* ===== fechar janelas: botão × ou clique fora ===== */
 $$('[data-fecha]').forEach(b => b.onclick = () => b.closest('dialog').close());
