@@ -89,20 +89,27 @@ function montarAbas() {
     `<button role="tab" aria-selected="${i == categoriaAtual}" data-cat="${i}">${nome}</button>`).join('');
 }
 
+const FOTOS_SERVICO = {
+'Corte feminino':'bob-ondas.webp','Corte masculino':'corte-masculino.jpg','Corte infantil':'corte-infantil.jpg','Corte bordado':'bordado.jpg','Escova lisa':'escova-castanho.webp','Escova modelada':'loiro-medio.webp','Babyliss':'luzes-longo.jpg','Penteado simples':'penteado-ruiva.webp','Penteado para noivas':'noiva-prendedor.webp',
+'Coloração completa':'ruivo-longo.webp','Gloss':'loiro-quadro.webp','Tonalização':'tonalizacao.jpg','Matização':'loiro-placa.webp','Luzes loiro':'luzes-longo.jpg','Morena iluminada':'morena-iluminada.webp','Descoloração global':'descoloracao.jpg','Alisamento':'alisamento.jpg','Escova + hidratação':'escova-castanho.webp',
+'Manicure tradicional':'nail-branco.jpg','Pedicure tradicional':'pedicure-tradicional.jpeg','Mão e pé':'mao-e-pe.jpeg','Esmaltação simples':'nail-azul.jpg','Esmaltação em gel':'nail-preto.jpg','Spa dos pés':'spa-dos-pes.jpeg','Acrílico':'nail-nude.jpg','Manicure + pedicure + spa dos pés':'spa-dos-pes.jpeg',
+'Maquiagem social':'maquiagem-social.webp','Soft gel':'soft-gel.jpg','Blindagem':'blindagem.jpg','Gel':'soft-gel.jpg','Maquiagem para noivas':'noiva-sorriso.webp','Cabelo + maquiagem':'cabelo-mais-maquiagem.jpg','Maquiagem para festas':'maquiagem-festa-sil.jpg','Hidratação capilar':'tratamento-brilho.jpg','Nutrição capilar':'tratamento-brilho.jpg','Reconstrução capilar':'tratamento-brilho.jpg','Cauterização':'tratamento-brilho.jpg','Cronograma capilar':'tratamento-brilho.jpg','Retoque de raiz':'retoque-raiz.jpg','Remoção de esmalte em gel':'remocao-gel.jpg','Reposição de unha':'reposicao-unha.jpg','Design de sobrancelhas':'sobrancelha.jpg','Design com pinça':'sobrancelha.jpg','Design com henna':'sobrancelha.jpg','Design de sobrancelhas + henna':'sobrancelha.jpg','Design de sobrancelhas + buço':'sobrancelha.jpg'};
 function mostrarServicos() {
   const grupos = M[categoriaAtual][1];
   $('#lista-servicos').innerHTML = Object.entries(grupos).map(([grupo, texto]) =>
-    `<p class="grupo">${grupo}</p>` + parse(texto).map(s => `
+    `<p class="grupo">${grupo}</p><div class="catalogo">` + parse(texto).map(s => { const f=FOTOS_SERVICO[s.n]; return `
       <article class="servico">
         <button aria-expanded="false">
+          ${f?`<img src="fotos/${f}" alt="${s.n} — Beleza da Terra" loading="lazy">`:`<span class="sem-foto">Foto em breve</span>`}
           <span class="nome">${s.n}</span>
-          <span class="preco">${preco(s.p)}</span>
+          <span class="ver-valor">Toque para ver o valor</span>
         </button>
         <div class="detalhe" hidden>
+          <p class="preco-detalhe">${preco(s.p)}</p>
           <p>${s.d}</p>
           <button class="btn" type="button" data-add="${s.n}|${s.p}">+ Adicionar ao agendamento</button>
         </div>
-      </article>`).join('')
+      </article>`}).join('') + `</div>`
   ).join('');
 }
 
